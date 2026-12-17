@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Resell Radar</title>
+  <meta name="description" content="This Resell Radar page could not be found.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#121212">
+  <!-- Self-contained: this page is served from any path, so it cannot use relative files. -->
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #121212; color: #e8e8e8; font: 1rem/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { box-sizing: border-box; width: min(100% - 2rem, 28rem); padding: 2rem; text-align: center; background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 12px; }
+    svg { width: 4rem; height: 4rem; }
+    h1 { margin: 0.5rem 0; font-size: 1.75rem; }
+    a { color: #b39ddb; text-underline-offset: 0.2em; }
+    a:hover { color: #fff; }
+    a:focus-visible { outline: 3px solid #b39ddb; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#1e1e1e"/><path d="M16 16V2a14 14 0 0 1 12.1 7z" fill="#673ab7"/><g fill="none" stroke="#b39ddb" stroke-width="1.5"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="7"/><path d="M16 16 28.1 9"/></g><circle cx="11" cy="20" r="1.7" fill="#fff"/></svg>
+    <h1>Page not found</h1>
+    <p>The page may have moved, or the link may be wrong.</p>
+    <p><a id="home" href="./">Go to the Resell Radar home page</a></p>
+  </main>
+  <script>
+    // GitHub Pages project URLs start with the repository name.
+    const repository = location.hostname.endsWith('.github.io')
+      ? location.pathname.split('/')[1]
+      : '';
+    if (location.protocol !== 'file:') {
+      document.getElementById('home').href = repository ? `/${repository}/` : '/';
+    }
+  </script>
+</body>
+</html>
