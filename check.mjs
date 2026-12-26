@@ -72,6 +72,8 @@ function checkCss(file, css) {
 
 const tokens = [];
 for (const file of files) {
+  // app/ is the generated Flutter web build (base href /app/): check it exists, not its markup.
+  if (file.startsWith('app/')) continue;
   if (file.endsWith('.css')) checkCss(file, read(file));
   if (!file.endsWith('.html')) continue;
 
