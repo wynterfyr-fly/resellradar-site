@@ -3,64 +3,245 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resell Radar: price checks for resellers</title>
-  <meta name="description" content="Resell Radar is an Android app in development for resellers. Scan or search for an item and check eBay asking prices.">
+  <title>Resell Radar | eBay asking prices by barcode for Android</title>
+  <meta name="description" content="Scan a barcode to check current eBay asking prices, inspect the exact listings behind the estimate and see how shipping affects the numbers. Coming to Google Play.">
   <meta name="theme-color" content="#121212">
+  <link rel="canonical" href="https://resellradar.us/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resell Radar">
+  <meta property="og:url" content="https://resellradar.us/">
+  <meta property="og:title" content="Resell Radar | eBay asking prices by barcode for Android">
+  <meta property="og:description" content="Scan a barcode to check current eBay asking prices, inspect the exact listings behind the estimate and see how shipping affects the numbers. Coming to Google Play.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#1e1e1e"/><path d="M16 16V2a14 14 0 0 1 12.1 7z" fill="#673ab7"/><g fill="none" stroke="#b39ddb" stroke-width="1.5"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="7"/><path d="M16 16 28.1 9"/></g><circle cx="11" cy="20" r="1.7" fill="#fff"/></svg>Resell Radar</a>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="36" height="36">Resell Radar</a>
       <nav aria-label="Main">
-        <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
-          <li><a href="eula.html">EULA</a></li>
-          <li><a href="delete-account.html">Delete account</a></li>
-        </ul>
+        <a href="#pricing">How it works</a>
+        <a href="#alerts">Price alerts</a>
+        <a href="#faq">FAQ</a>
       </nav>
+      <a class="button" href="mailto:contact@resellradar.us?subject=Early%20access">Get early access <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="wrap">
-<section class="hero">
-  <div>
-    <h1>Check the price before you buy to resell</h1>
-    <p class="lead">Scan a barcode or search for an item to check eBay asking prices.</p>
-    <p class="badge">Android app in development</p>
-  </div>
-  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#1e1e1e"/><path d="M16 16V2a14 14 0 0 1 12.1 7z" fill="#673ab7"/><g fill="none" stroke="#b39ddb" stroke-width="1.5"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="7"/><path d="M16 16 28.1 9"/></g><circle cx="11" cy="20" r="1.7" fill="#fff"/></svg>
-</section>
-<section aria-labelledby="features">
-  <h2 id="features">What the app does</h2>
-  <div class="cards">
-    <div class="card"><h3>Scan or search</h3><p>Look up an item by its barcode or by name.</p></div>
-    <div class="card"><h3>See asking prices</h3><p>See what sellers are asking on eBay.</p></div>
-    <div class="card"><h3>Estimate profit</h3><p>See a rough profit estimate when enough price data is available.</p></div>
-    <div class="card"><h3>Save to your Watchlist</h3><p>Keep your favorite items in one place.</p></div>
-    <div class="card"><h3>Set price alerts</h3><p>Choose a target price. If a check finds a price at or below your target, the app can notify you.</p></div>
-    <div class="card"><h3>View price history</h3><p>Look back at price estimates the app has recorded for an item.</p></div>
-  </div>
-</section>
-<section aria-labelledby="know">
-  <h2 id="know">Good to know</h2>
-  <ul>
-    <li>eBay is the only live price source. Other marketplaces, including Amazon, open as links.</li>
-    <li>Amazon search links include an affiliate tag. We may earn from qualifying purchases.</li>
-    <li>Values, confidence and deal scores are estimates. They are not financial advice or a guarantee.</li>
-  </ul>
-</section>
-<section aria-labelledby="contact">
-  <h2 id="contact">Contact</h2>
-<p>For support, email <a href="mailto:support@resellradar.io">support@resellradar.io</a>.</p>
-</section>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="promise">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <p class="status"><span></span> Android app <b aria-hidden="true">/</b> Coming to Google Play</p>
+          <h1 id="promise">Scan the item.<br><em>See the math.</em></h1>
+          <p class="lead">Check eBay asking prices before you buy. See which listings match your exact barcode and what fees and shipping take out.</p>
+          <div class="actions">
+            <a class="button" href="mailto:contact@resellradar.us?subject=Early%20access">Get early access <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="jump" href="#pricing">How it works <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+
+        <div class="demo">
+          <svg class="scope" viewBox="-410 -410 820 820" fill="none" aria-hidden="true">
+            <g stroke="currentColor">
+              <circle r="356"/><circle r="290"/><circle r="222"/>
+              <circle r="346" pathLength="360" stroke-dasharray=".16 1.84" stroke-width="5"/>
+              <path d="M-392 0H392M0-392V392" stroke-dasharray="4 7"/>
+              <path d="M-312 181 312-181M-270-270 270 270" opacity=".5"/>
+            </g>
+            <path d="M0 0 160-318A356 356 0 0 1 308-178Z" fill="#673ab7" opacity=".1"/>
+            <path d="M0 0 308-178" stroke="#b39ddb" opacity=".38"/>
+            <g fill="#b39ddb" stroke="#382c50" stroke-width="5">
+              <circle cx="308" cy="-178" r="7"/><circle cx="-269" cy="108" r="6"/>
+              <circle cx="174" cy="311" r="5"/>
+            </g>
+          </svg>
+          <figure class="scan">
+            <figcaption>
+              <svg class="product" aria-hidden="true" viewBox="0 0 128 112">
+                <defs>
+                  <linearGradient id="shell" x2=".25" y2="1">
+                    <stop stop-color="#fff"/><stop offset=".5" stop-color="#e4e2ee"/><stop offset="1" stop-color="#a8a3bf"/>
+                  </linearGradient>
+                  <linearGradient id="stick" x2="0" y2="1">
+                    <stop stop-color="#5c5969"/><stop offset="1" stop-color="#23212c"/>
+                  </linearGradient>
+                  <g id="thumb">
+                    <circle r="12" fill="#abaabd"/><circle r="10.5" fill="#22202b"/>
+                    <circle cy="-2" r="9" fill="url(#stick)" stroke="#79768b"/>
+                    <circle cy="-2" r="6.8" fill="#35333f" stroke="#23212c"/>
+                  </g>
+                </defs>
+                <g transform="rotate(-13 64 56)">
+                  <path d="M24 28Q26 16 42 18L50 26H78L86 18Q104 16 105 30Z" fill="#262433"/>
+                  <path d="M18 40Q24 16 50 25H78Q103 16 111 43C117 64 123 92 112 97Q103 102 92 86L81 72H47L34 89Q24 103 15 95C7 90 11 60 18 40Z" fill="#716d86"/>
+                  <path d="M18 39Q25 14 49 24H79Q103 14 110 39C117 64 121 89 112 93Q105 97 95 83L83 67H45L33 83Q21 100 14 91C7 81 15 50 18 39Z" fill="url(#shell)" stroke="#fff"/>
+                  <path d="M41 68Q33 62 36 54L92 54Q95 62 87 68L83 72H45Z" fill="#bcb8ce"/>
+                  <path d="M31 32H38V39H45V46H38V53H31V46H24V39H31Z" fill="#34323f" stroke="#17151c" stroke-linejoin="round"/>
+                  <g fill="#6943b4" stroke="#4a337b" stroke-width="1.5">
+                    <circle cx="94" cy="33" r="4"/><circle cx="94" cy="51" r="4"/>
+                    <circle cx="85" cy="42" r="4"/><circle cx="103" cy="42" r="4"/>
+                  </g>
+                  <g fill="#8a869c"><rect x="48" y="38" width="7" height="3" rx="1.5"/><rect x="73" y="38" width="7" height="3" rx="1.5"/></g>
+                  <circle cx="64" cy="34" r="4" fill="#b39ddb"/>
+                  <use href="#thumb" x="49" y="60"/><use href="#thumb" x="79" y="60"/>
+                </g>
+              </svg>
+              <span class="item"><span class="label">Example scan</span>Wireless Controller</span>
+              <span class="barcode">
+                <svg viewBox="0 0 95 20" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+                  <path d="M0 0h1v20H0ZM2 0h1v20H2ZM6 0h2v20H6ZM9 0h1v20H9ZM12 0h2v20H12ZM16 0h1v20H16ZM19 0h1v20H19ZM22 0h2v20H22ZM25 0h4v20H25ZM30 0h1v20H30ZM32 0h1v20H32ZM36 0h2v20H36ZM39 0h2v20H39ZM44 0h1v20H44ZM46 0h1v20H46ZM48 0h1v20H48ZM50 0h1v20H50ZM52 0h1v20H52ZM57 0h1v20H57ZM61 0h1v20H61ZM64 0h1v20H64ZM67 0h1v20H67ZM71 0h3v20H71ZM75 0h1v20H75ZM78 0h3v20H78ZM83 0h1v20H83ZM85 0h1v20H85ZM88 0h3v20H88ZM92 0h1v20H92ZM94 0h1v20H94Z"/>
+                </svg>
+                <span>012345678905</span>
+              </span>
+            </figcaption>
+            <div class="valuation">
+              <div>
+                <h2>Market value</h2>
+                <p class="value">$48.00</p>
+                <span class="view">View on eBay <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+              </div>
+              <div class="confidence">
+                <strong><svg viewBox="0 0 16 14" fill="currentColor" aria-hidden="true"><rect y="8" width="4" height="6" rx="1"/><g opacity=".35"><rect x="6" y="4" width="4" height="10" rx="1"/><rect x="12" width="4" height="14" rx="1"/></g></svg>Low confidence</strong>
+                <p>Only 3 listings for this exact barcode.</p>
+              </div>
+            </div>
+            <table>
+              <caption>eBay asking prices</caption>
+              <tbody>
+                <tr><th scope="row">Wireless Controller – White</th><td>$45.00</td></tr>
+                <tr><th scope="row">White Wireless Game Controller</th><td>$48.00</td></tr>
+                <tr><th scope="row">Wireless Controller, White</th><td>$51.00</td></tr>
+              </tbody>
+            </table>
+            <dl class="estimates">
+              <div>
+                <dt>Max buy for 30% ROI</dt>
+                <dd>$28.28 <small>$48.00 − $6.24 fees − $5.00 ship, ÷ 1.30</small></dd>
+              </div>
+              <div>
+                <dt>Target resale</dt>
+                <dd class="pending">Enter what you paid</dd>
+              </div>
+            </dl>
+            <p class="assumptions">Estimate: assumes 13% eBay fees and $5 shipping. Excludes sales tax and what you pay to ship it to you.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split" id="pricing" aria-labelledby="pricing-title">
+      <div>
+        <p class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8v8m3-8v8m4-8v8m3-8v8"/></svg>How it works</p>
+        <h2 id="pricing-title">How a price<br> is made.</h2>
+        <p>Market value is the median asking price of the matching listings. Only three listings back up that $48 market value (the median). We flag it Low so you know to take a closer look.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Start with the exact barcode.</h3>
+          <p>Scan it or type it in. Only eBay listings with that exact barcode count toward the market value. We don’t fill in missing prices.</p>
+        </li>
+        <li>
+          <h3>Check the asking prices.</h3>
+          <p>These are current asking prices from active eBay listings. In the app, tap any listing under the price to open that exact one on eBay.</p>
+        </li>
+        <li>
+          <h3>Read the confidence label.</h3>
+          <p>One price gets <strong>Very Low</strong>. A loose match can’t rise above <strong>Low</strong>. It takes at least 10 prices that agree to earn <strong>High</strong>.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="alert-band" id="alerts" aria-labelledby="alerts-title">
+      <div class="wrap split">
+        <div>
+          <p class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5ZM10 20q2 3 4 0M12 2v1"/></svg>Price alerts</p>
+          <h2 id="alerts-title">Set a target.<br> Close the app.</h2>
+          <p>When a check finds an asking price at or below your target, we send a push notification, even if the app is closed. If delivery fails, we try again.</p>
+        </div>
+        <figure class="alert-example">
+          <figcaption class="label">Example alert <span>Target $30.00</span></figcaption>
+          <div class="notification">
+            <img src="favicon.svg" alt="" width="32" height="32">
+            <div>
+              <p>Resell Radar <span>· now</span></p>
+              <strong>Price alert</strong>
+              <p>Wireless Controller is now <b>$29.99</b> on eBay.</p>
+            </div>
+          </div>
+          <div class="timeline" aria-hidden="true"><span>10 AM</span><span>12 PM</span><span>2 PM</span><span>4 PM</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap split limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">What we don’t do</h2>
+      <ul>
+        <li>We don’t invent a price when no listings match. One listing shows as Very Low.</li>
+        <li>We show only asking prices, never sold prices.</li>
+        <li>We don’t store eBay seller usernames or feedback in new records.</li>
+        <li>The app has no ads and no analytics SDK.</li>
+        <li>We don’t sell your personal information.</li>
+        <li>This website loads no trackers or third-party scripts.</li>
+      </ul>
+    </section>
+
+    <section class="wrap split" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="label">FAQ</p>
+        <h2 id="faq-title">Before you scan.</h2>
+        <p>Still have a question?<br><a href="mailto:contact@resellradar.us">contact@resellradar.us</a></p>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>What if I only have the item name?</summary>
+          <p>Search by name. You’ll see “Listed Price” on those results. Market value is for barcode scans.</p>
+        </details>
+        <details>
+          <summary>Does the estimate include shipping?</summary>
+          <p>Yes. The max buy price accounts for 13% eBay fees and $5 in outbound shipping. The target resale price appears once you enter what you paid. Sales tax and inbound shipping are excluded. These estimates aren’t financial advice.</p>
+        </details>
+        <details>
+          <summary>Can I find something I scanned last week?</summary>
+          <p>Scan history includes dates. Save a favorite to your Watchlist to keep it handy.</p>
+        </details>
+        <details>
+          <summary>What happens when I tap Amazon?</summary>
+          <p>The link opens an Amazon search with our Associates tag. Resell Radar doesn’t show Amazon prices. As an Amazon Associate we earn from qualifying purchases.</p>
+        </details>
+        <details>
+          <summary>Do you store eBay seller details?</summary>
+          <p>We don’t store eBay seller details in new listing records. Older records may still contain them. We don’t sell your personal information. See the <a href="privacy.html">Privacy Policy</a>.</p>
+        </details>
+        <details>
+          <summary>How do accounts work?</summary>
+          <p>Sign in with your email. At sign-up, you verify your email and accept the <a href="terms.html">Terms</a>, <a href="eula.html">EULA</a> and <a href="privacy.html">Privacy Policy</a>. You can <a href="delete-account.html">delete your account</a> in the app.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="access" aria-labelledby="access-title">
+      <div class="wrap">
+        <h2 id="access-title">Want to try it on Android?</h2>
+        <p>Email us about the upcoming closed test. Resell Radar isn’t on Google Play yet, and there’s no iPhone app.</p>
+        <a class="button" href="mailto:contact@resellradar.us?subject=Early%20access">Get early access <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>Resell Radar operates independently of the marketplaces it links to. Trademarks belong to their owners.</p>
+      <div class="footer-links">
+        <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="36" height="36">Resell Radar</a>
+        <nav aria-label="Policies">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="eula.html">EULA</a>
+          <a href="delete-account.html">Delete account</a>
+        </nav>
+        <a href="mailto:contact@resellradar.us">contact@resellradar.us</a>
+      </div>
+      <p>Resell Radar is not affiliated with, endorsed or sponsored by eBay Inc. or Amazon. eBay and Amazon are trademarks of their owners.</p>
+      <p>As an Amazon Associate we earn from qualifying purchases.</p>
     </div>
   </footer>
 </body>

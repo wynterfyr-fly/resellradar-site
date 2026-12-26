@@ -1,31 +1,29 @@
 # Resell Radar website
 
-Plain HTML and one stylesheet. There is no build step.
+The public site is built for [resellradar.us](https://resellradar.us/). It is plain HTML with one shared stylesheet, local SVG artwork and no client-side JavaScript. It has no package install or build step.
 
-## Edit
+## Edit and preview
 
-Edit the `.html` files directly. The header and footer are repeated in each page, so change them everywhere. Colours are at the top of `styles.css`; `404.html` has its own copy because it must work from any path.
+Open `index.html` in a browser. Check the scan at 360px and 1440px, tab through the navigation, and expand the FAQ with the keyboard. The scan and alert are illustrative examples. Their prices and times are not live data.
 
-Use relative links only (`privacy.html`, not `/privacy.html`), because the site may be served from a subfolder. Do not add external scripts, fonts or images.
+Keep the six HTML filenames and `favicon.svg` stable. The app links to these pages. Keep navigation relative and update the shared header and footer on every page. The self-contained `404.html` uses the full production URLs for navigation because GitHub Pages can serve it under any missing path.
 
-To preview, open `index.html` in a browser.
+Keep all resources local. Do not add third-party fonts, scripts, images, analytics or trackers. Use `contact@resellradar.us` for support. When adding a public page, update its canonical and Open Graph metadata, `sitemap.xml` and the deployment file list together.
 
-## Before publishing
+## Before publication
 
-1. Have the legal pages reviewed, then remove the draft comment at the top of each one.
-2. Fill in the missing facts. These become public. Commit first so you can undo it.
+Run the checker from the repository root with Node.js installed.
 
-   ```
-   node fill.mjs --legal-name "..." --contact-email "..." --governing-law "..." --effective-date "..." --deletion-days "..."
-   ```
+```sh
+node check.mjs
+```
 
-   The governing law value follows the words "the laws of". Deletion days is a whole number.
-3. Run `node check.mjs`. It must print `OK`. While facts are still missing, use `node check.mjs --allow-placeholders`.
+The result must be `OK` with no placeholders. The checker verifies link targets, exact filename case, fragment IDs and external resource references. It does not review legal wording. The policy pages still have draft comments. Have them reviewed, including the marked eBay clause in section 5A of the Terms, before publication. Remove the review markers after approval.
 
-## Publish
+## GitHub Pages
 
-1. Push this folder to the `main` branch of a public GitHub repository.
-2. In the repository, open Settings > Pages. Choose "Deploy from a branch", then `main` and `/ (root)`.
-3. Open the address GitHub shows and click through every page.
+The intended publishing source in **Settings → Pages** is **GitHub Actions**. The domain owner should verify `resellradar.us` and configure it as the custom domain in Pages before pointing the apex DNS records at GitHub Pages. Enable HTTPS once the certificate is ready. The checked-in `CNAME` contains only the hostname. It does not configure DNS or the repository settings. See [GitHub’s custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-The script in `404.html` sends `USER.github.io/REPO/a/b` to `USER.github.io/REPO/`. It assumes a GitHub Pages project site or a custom domain served from `/`. For a user or organization site at the root of `USER.github.io`, change the script to always link to `/`.
+On a push to `main`, [the Pages workflow](.github/workflows/pages.yml) runs `node check.mjs`. A failed check stops deployment. It copies only the six HTML pages, `styles.css`, `favicon.svg`, `CNAME`, `robots.txt`, `sitemap.xml` and `.nojekyll` into `_site`. The workflow configures Pages, uploads that directory and deploys the artifact to the `github-pages` environment. The README, local tools and workflow files stay out of the artifact.
+
+After a deployment, verify the HTTPS home page, each policy link, the early-access email subject, and the home link from a nested missing path such as `/missing/page`.
