@@ -40,17 +40,33 @@
   <li>Tap <strong>Delete</strong> in the confirmation dialog.</li>
   <li>Enter your password and tap <strong>Confirm</strong>.</li>
 </ol>
-<p>After verifying your password, the app removes the Firestore records listed below before deleting your Firebase sign-in account. If a step fails, some data may already have been removed while your sign-in account remains.</p>
+<p>You need to have signed in within the last few minutes, which is why the app asks for your password. Once it is confirmed, the app:</p>
+<ol>
+  <li>stops price-alert notifications to your device;</li>
+  <li>asks our server to delete everything stored under your account (listed below);</li>
+  <li>runs a second cleanup pass from the app;</li>
+  <li>deletes your sign-in account.</li>
+</ol>
+<p>If something fails part-way, the app tells you and your sign-in account is kept, so you can sign in and try again. Running it again finishes the job.</p>
 
 <h2 id="without-app">Without the app</h2>
 <p>To request deletion, email <a href="mailto:contact@resellradar.us?subject=Delete%20my%20account">contact@resellradar.us</a> from the address on your account with the subject "Delete my account". We may ask you to confirm that you own the account. Email requests are processed within 60 days. For faster deletion, follow the in-app steps above.</p>
 
-<h2 id="what-is-deleted">What in-app deletion covers</h2>
-<p>The app deletes your Firestore account record, Watchlist favorites, scan history, recent searches, price alerts, saved device notification token records and the price history it can find. It then deletes your Firebase sign-in account.</p>
+<h2 id="what-is-deleted">What is deleted</h2>
+<ul>
+  <li>Your account record, including your display name and your record of accepting our Terms, EULA and Privacy Policy</li>
+  <li>Watchlist favorites, scan history and recent searches</li>
+  <li>Price alerts and their saved price history, including older price history</li>
+  <li>Saved device notification tokens</li>
+  <li>Your sign-in account (email address and password)</li>
+</ul>
 
 <h2>Data that can remain</h2>
-<p>The app may miss older price history saved without a parent record if it cannot find the product title in your Watchlist, scan history or price alerts.</p>
-<p>In-app deletion does not remove crash reports, backend logs or backend request-limit records.</p>
+<ul>
+  <li><strong>Crash reports</strong> from the app, kept by Firebase Crashlytics under Google's retention period. They do not include your email address.</li>
+  <li><strong>Server logs</strong> kept by Google Cloud for a limited period.</li>
+  <li><strong>Request-limit counters</strong>, stored under a one-way scrambled form of your account ID, not your email. They hold only a count and an expiry time.</li>
+</ul>
 
 <p>See also our <a href="privacy.html">Privacy Policy</a>.</p>
 </div>
